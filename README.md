@@ -1,4 +1,4 @@
-# 🤖 Chrome 浏览器自动化刷量机器人 (Browser Automation Bot)
+# 🤖 Chrome 浏览器自动化刷量机器人
 
 这是一个针对 **o1.exchange** 的自动化交易脚本。它通过控制你本地已登录的 Chrome 浏览器来模拟真人操作（点击买入/卖出），从而实现完全自动化的刷量。
 
