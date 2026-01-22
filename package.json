@@ -1,0 +1,16 @@
+{
+  "name": "o1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "trade.js",
+  "scripts": {
+    "start": "node trade.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer": "^24.35.0"
+  }
+}
