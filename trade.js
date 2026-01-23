@@ -4,10 +4,9 @@ const puppeteer = require('puppeteer');
  * 🤖 浏览器自动交易脚本 (Browser Bot)
  * 
  * 原理:
- * 1. 连接到你已经打开的 Chrome 浏览器 (保留你的钱包登录状态)
+ * 1. 连接到你已经打开的 Chrome 浏览器 (保留你的交易所登录状态)
  * 2. 自动点击页面上的买/卖按钮和输入金额
- * 3. 等待你手动在钱包中确认交易 (或由脚本辅助点击)
- * 
+ 
  * 前提:
  * 你必须以 "远程调试模式" 启动 Chrome:
  * /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222
@@ -18,7 +17,7 @@ const readline = require('readline');
 // === 配置区 (默认值) ===
 let CONFIG = {
     TOKEN_URL: 'https://o1.exchange/base/detail/0x33645a0fe56fc3232ee69a48dfde494b5f8a305c', // LMTS
-    AMOUNT: '10',        // 默认 10 USDC
+    AMOUNT: '0.0004',    // 默认 0.0004 ETH
     CYCLES: 1,           // 默认 1 次
     INTERVAL: 3000,      // 间隔 ms
 };
@@ -38,13 +37,13 @@ async function main() {
     console.log("\n💬 欢迎使用全自动刷量机器人！");
 
     // 1. 询问交互输入
-    const amountAns = await askQuestion("💰 请输入每次交易金额 (USDC) [默认 10]: ");
+    const amountAns = await askQuestion("💰 请输入每次交易金额 (ETH) [默认 0.0004]: ");
     if (amountAns.trim()) CONFIG.AMOUNT = amountAns.trim();
 
     const cyclesAns = await askQuestion("🔄 请输入循环次数 [默认 1]: ");
     if (cyclesAns.trim()) CONFIG.CYCLES = parseInt(cyclesAns.trim());
 
-    console.log(`\n✅ 配置已确认: 每次 ${CONFIG.AMOUNT} USDC, 共 ${CONFIG.CYCLES} 次循环`);
+    console.log(`\n✅ 配置已确认: 每次 ${CONFIG.AMOUNT} ETH, 共 ${CONFIG.CYCLES} 次循环`);
     console.log("------------------------------------------------------");
 
     console.log("🤖 正在连接到已打开的 Chrome (端口 9222)...");
@@ -108,7 +107,7 @@ async function performBuy(page) {
     if (tabBtn) await tabBtn.click();
     else throw new Error("找不到 Buy 切换按钮");
 
-    // 2. 输入金额 (10 USDC)
+    // 2. 输入金额 (0.0004 ETH)
     const inputSelector = 'input#amount';
     await page.waitForSelector(inputSelector);
     await page.click(inputSelector, { clickCount: 3 });
