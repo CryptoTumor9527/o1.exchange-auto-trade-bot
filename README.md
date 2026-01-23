@@ -8,10 +8,12 @@
 
 **币圈毒瘤**
 - Twitter: [@CryptoTumor9527](https://x.com/CryptoTumor9527)
-- 义父们妈妈们求个关注🙏
+- 义父们妈妈们求个关注🙏用一下孩子的邀请链接吧，立享35%手续费返还：
+- https://o1.exchange/@cryptotumor
 
-拿到空投不要忘记buy me a coffee：
-0x8230a912339e112aeb5b65a5aa00e473f8f0d968
+- 拿到空投不要忘记buy me a coffee：
+- 0x8230a912339e112aeb5b65a5aa00e473f8f0d968
+
 ## 🚀 功能特点
 
 - **交互式配置**：启动时可直接输入"每次交易金额"和"循环次数"。
